@@ -24,6 +24,15 @@ Different projects may have different implementations of the same services. This
 If a service fails during startup, it has two options. StopInitialization and Ignore. StopInitalization is the default, since most services are necessary, however, for some services, their failing isn't necessary for the game to function, and the game can just report it and move on (e.g. FMODAudioService if FMOD doesn't exist or NetworkService if there is no internet). Some services may also be able to retry post-bootstrap (such as the User being able to click a "retry connection" button in the main menu to enable multiplayer if no network was found during initialization).
 
 If a non-critical Service or Manager fails to initialize, then its cleanup is handled by the ServiceManager, which calls Service.Dispose(). If a service fails midway through initialization then it should always be able to be cleaned up during a Dispose(). The difference between Shutdown and Dispose, is that Shutdown is only called when the game is shutting down, whereas Dispose can be called in the middle of the service's lifecycle if something was interrupted (Dispose would also like be called BY shutdown in most cases).
+
+Example of a failure:
+- Inside EngineHost.InitializeAsync():
+	- Diagnostics is started
+	- Service A starts, required by service B
+	- Service B starts, tries loading a file, but fails.
+	- EngineHost unwinds the problem and disposes of Service B
+	- EngineHost logs the problem in diagnostics
+	- If Service B is critical, interrupt initialization and start shutting down the game, else, continue with initialization
 ## Phases
 1. Startup
 During this phase, the game is performing the bare minimum it needs to get the game launching. This includes parsing launch args, loading settings, creating the Service Manager, initializing the diagnostics, etc. Generally, all of the work in this phase comes from Engine.CreateHost, doing all of the work it needs to determine how the host is made.
