@@ -4,4 +4,9 @@
     <File Path=".github/workflows/core-tests.yml" />
     <File Path="README.md" />
   </Folder>
+  <Project Path="Engine.Core.Tests/Engine.Core.Tests.csproj" Id="1e3cc34d-2f46-4230-a094-fc6dc9e2a099" />
+  <Project Path="Engine.Core/Engine.Core.csproj" Id="410666e2-0e37-4d58-87b1-772aeb761db2" />
+  <Project Path="Engine.Game/Engine.Game.csproj" Id="ed522d16-3fe4-4f7f-80c1-1d09b79cbd55" />
+  <Project Path="Engine.MonoGame/Engine.MonoGame.csproj" Id="9018526d-cbe5-4a86-bd91-6fb3226d1d3c" />
+  <Project Path="Engine.Runtime/Engine.Runtime.csproj" Id="336cce74-b37d-4344-9abc-65b0b19be029" />
 </Solution>

@@ -4,15 +4,16 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	<TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
+	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Templates\LoggerTemplate.html" />
+  </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Templates\" />
+    <PackageReference Include="Ben.Demystifier" Version="0.4.1" />
+    <PackageReference Include="Semver" Version="3.0.0" />
   </ItemGroup>
-  <ItemGroup>
-	<EmbeddedResource Include="Templates\LoggerTemplate.html" />
-  </ItemGroup>
-  <ItemGroup>
-    <InternalsVisibleTo Include="Engine.Core.Tests" />
-  </ItemGroup>
+
 </Project>

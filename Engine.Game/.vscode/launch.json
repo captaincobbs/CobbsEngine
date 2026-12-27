@@ -5,10 +5,10 @@
     "version": "0.2.0",
     "configurations": [
       {
-        "name": "C#: Game.Template Debug",
+        "name": "C#: Engine.Game Debug",
         "type": "dotnet",
         "request": "launch",
-        "projectPath": "${workspaceFolder}/Game.Template.csproj"
+        "projectPath": "${workspaceFolder}/Engine.Game.csproj"
       }
     ],
   }
