@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://example.com",
+  "title": "MonoGame Keyboard Grid Layout",
+  "description": "Maps physical 2D keyboard coordinates to MonoGame Keys enum values.",
+  "type": "object",
+  "required": [ "layout", "layoutId", "keys" ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "layout": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name of the keyboard layout (e.g., QWERTY, DVORAK)."
+    },
+    "layoutId": {
+      "type": "string",
+      "pattern": "^0x[0-9A-Fa-f]{8}$",
+      "description": "8-digit hexadecimal Windows Keyboard Layout Identifier (HKL) string."
+    },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "List of physical grid coordinates and their corresponding MonoGame Keys.",
+      "items": {
+        "type": "object",
+        "required": [ "row", "col", "key" ],
+        "additionalProperties": false,
+        "properties": {
+          "row": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Zero-based physical keyboard row index (0 = number row)."
+          },
+          "col": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Zero-based physical keyboard column index from left to right."
+          },
+          "key": {
+            "type": "string",
+            "enum": [
+              "D0",
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "D5",
+              "D6",
+              "D7",
+              "D8",
+              "D9",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K",
+              "L",
+              "M",
+              "N",
+              "O",
+              "P",
+              "Q",
+              "R",
+              "S",
+              "T",
+              "U",
+              "V",
+              "W",
+              "X",
+              "Y",
+              "Z",
+              "OemTilde",
+              "OemMinus",
+              "OemPlus",
+              "OemOpenBrackets",
+              "OemCloseBrackets",
+              "OemPipe",
+              "OemSemicolon",
+              "OemQuotes",
+              "OemComma",
+              "OemPeriod",
+              "OemQuestion",
+              "OemBackslash"
+            ],
+            "description": "Exact member name from Microsoft.Xna.Framework.Input.Keys."
+          }
+        }
+      }
+    }
+  }
+}
