@@ -9,31 +9,22 @@ namespace Engine.MonoGame.Setting
     public class DisplaySettings : Settings
     {
         [RegisterSetting(nameof(WindowMode))]
-        public WindowMode WindowMode
-        {
-            get => Get<WindowMode>(nameof(WindowMode));
-            set => this[nameof(WindowMode)] = value;
-        }
+        public WindowMode WindowMode { get; set; }
 
         [RegisterSetting(nameof(TargetFPS), nullBehavior: SettingNullBehavior.Reject)]
-        public FrameRate TargetFPS
+        public FrameRate TargetFPS { get; set; }
+
+        public DisplaySettings()
         {
-            get => Get<FrameRate>(nameof(TargetFPS));
-            set => this[nameof(TargetFPS)] = value;
+            WindowMode = WindowMode.Windowed;
+            TargetFPS = new FrameRate.Fixed(60);
         }
     }
 
     public class DisplaySettingsSection : SettingsSection<DisplaySettings>
     {
         public override string Key => "display";
-        protected override DisplaySettings CreateDefault()
-        {
-            return new()
-            {
-                WindowMode = WindowMode.Windowed,
-                TargetFPS = new FrameRate.Fixed(60),
-            };
-        }
+        protected override DisplaySettings CreateDefault() => new();
 
         public override IEnumerable<SettingsValidationResult> Validate(DisplaySettings settings)
         {
