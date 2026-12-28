@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Runtime.Serialization;
-using System.Text;
-
-namespace Engine.MonoGame.Localization
+﻿namespace Engine.MonoGame.Localization
 {
     public sealed class GameCultureInfo
     {
