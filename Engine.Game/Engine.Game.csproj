@@ -37,6 +37,9 @@
     <PackageReference Include="Semver" Version="3.0.0" />
   </ItemGroup>
   <ItemGroup>
+	<Using Remove="System.Numerics"/>
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Engine.Runtime\Engine.Runtime.csproj" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,3 @@
+Services must both implement ``Service<T>`` and T, where T is an interface that extends IService. This is to maintain the relationship and power of the Service class outside of the Engine.Core assembly, while also enforcing that Services expose their implementation. This is mostly a security/double checking measure, but it's also highly useful for the ServiceManager to distinguish between service implementation types.
+
+The intended way to access services is by calling `Service.Get<T>()` or `Service.TryGet<T>(out T?)`, where T is a service's type. You may request both implementation and interface types using these methods.

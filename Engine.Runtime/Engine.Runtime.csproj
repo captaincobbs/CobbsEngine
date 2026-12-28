@@ -12,6 +12,10 @@
   </ItemGroup>
 
   <ItemGroup>
+	<Using Remove="System.Numerics"/>
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Engine.Core\Engine.Core.csproj" />
     <ProjectReference Include="..\Engine.MonoGame\Engine.MonoGame.csproj" />
   </ItemGroup>
